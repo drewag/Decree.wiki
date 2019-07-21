@@ -118,6 +118,11 @@ struct MyService: WebService {
 
 Notice that the base URL can still include a base path.
 
+SessionOverride
+=========
+
+The session override lets you specify a URLSession to use other than the shared one if you want. Most of the time, you will want to just return nil so that it uses the shared one.
+
 Configuration
 =======
 
