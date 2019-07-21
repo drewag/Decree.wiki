@@ -19,7 +19,7 @@ import PackageDescription
 let package = Package(
     name: "MyPackage",
     dependencies: [
-        .Package(url: "https://github.com/drewag/DeclarativeHTTPRequests.git", majorVersion: 0),
+        .package(url: "https://github.com/drewag/DeclarativeHTTPRequests.git", from: "0.0.0"),
     ]
 )
 ```
