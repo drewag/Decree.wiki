@@ -137,3 +137,53 @@ However, just like with the URLRequest configuration, you can also just leave th
 
 Validation
 =======
+
+The final available customization is validation. You can validate two different parts of a response. Validation methods should throw an error if there is a problem, otherwise, they should simply return without incident.
+
+### URLResponse
+
+This is your basic response from the underlying Foundation networking. For example, You may want to validate that the HTTPS response code is within the 200 range.
+
+```swift
+struct MyService: WebService {
+    func validate<E>(_ response: URLResponse, for endpoint: E) throws where E : Endpoint {
+        let statusCode = (response as? HTTPURLResponse)?.statusCode ?? -1
+        guard statusCode >= 200 && statusCode < 300 else {
+            throw RequestError.custom("Bad status code: \(statusCode)")
+        }
+    }
+
+    // ...
+}
+```
+
+However, you are also free to leave the implementation blank.
+
+### BasicResponse
+
+This method is only called if you supply a custom basic response (as opposed to `NoBasicResponse`).
+
+If you did specify NoBasicResponse, you just need to provide an empty implementation to satisfy the compiler:
+
+```swift
+struct MyService: WebService {
+    func validate<E>(_ response: NoBasicResponse, for endpoint: E) throws where E : Endpoint {}
+
+    // ...
+}
+```
+
+It is called after successfully parsing the `BasicResponse` from the response. You can do whatever validation you want, for example, maybe you want to make sure the status is correct.
+
+```swift
+struct MyService: WebService {
+    func validate<E>(_ response: BasicResponse, for endpoint: E) throws where E : Endpoint {}
+        guard response.status == "Success" else {
+            throw RequestError.custom("Bad status: \(response.status)")
+        }
+    }
+
+    // ...
+}
+```
+   
