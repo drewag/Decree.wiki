@@ -1,9 +1,9 @@
-Declaring Web Services
-========
-
 You will most likely only have to declare one `WebService` per project unless your project communicates with multiple services.
 
 This is the entire `WebService` protocol:
+
+Summary
+=======
 
 ```swift
 public protocol WebService {
@@ -28,7 +28,7 @@ public protocol WebService {
 Let's break down our options for implementing each piece.
 
 BasicResponse
-------------
+=======
 
 This is perhaps the most complex part to customize. This is available if all successful responses from the service include the same field(s). For example, maybe every response includes a "status" property.
 
@@ -59,7 +59,7 @@ Here, every response is required to have a "status" property to be considered su
 **Note:** You can also [perform extra validation on these basic responses](#validation)
 
 Shared
-----------
+=======
 
 This property simply defines an instance that should be used by default for all requests. Each request can specify a different instance, but this one will be used by default. Usually, this will just be a simple initialization of the type.
 
@@ -72,7 +72,7 @@ struct MyService: WebService {
 ```
 
 Base URL
------------
+=======
 
 This is probably the most critical piece. The final URL for a request will be formed by adding that endpoint's path to this base URL.
 
@@ -87,7 +87,7 @@ struct MyService: WebService {
 Notice that the base URL can still include a base path.
 
 Configuration
-----------
+=======
 
 There are 3 ways you can configure a request as they are being created.
 
@@ -136,4 +136,4 @@ struct MyService: WebService {
 However, just like with the URLRequest configuration, you can also just leave their implementations blank.
 
 Validation
-----------
+=======
