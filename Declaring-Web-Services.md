@@ -58,6 +58,37 @@ Here, every response is required to have a "status" property to be considered su
 
 **Note:** You can also [perform extra validation on these basic responses](#validation)
 
+ErrorResponse
+============
+
+This allows you to define what error responses look like. If there is a parsing or validation error, the request will attempt to parse this type from the response to allow the service to provide a better error message.
+
+If the service doesn't have a standard error format, you can just set it to `NoErrorResponse`.
+
+```swift
+struct MyService: WebService {
+    typealias ErrorResponse = NoErrorResponse
+
+    // ...
+}
+```
+
+However, if there is a standard error format, you can declare that type:
+
+```swift
+struct MyService: WebService {
+    struct ErrorResponse: AnyErrorResponse {
+        let message: String
+    }
+
+    // ...
+}
+```
+
+The ErrorResponse must implement the AnyErrorResponse protocol which only requires a `message` getter.
+
+In the example above, it is expected that errors returned from the server include a message property. However, if they don't, the request will fallback to its default error.
+
 Shared
 =======
 
