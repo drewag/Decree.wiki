@@ -1,0 +1,68 @@
+You will be declaring an Endpoint for every endpoint you will want to make a request to.
+
+Endpoint Types
+===========
+
+Every endpoint you declare must implement one and only one of the following protocols.
+
+- `EmptyEndpoint`: This endpoint has no input or output and only succeeds or fails based on the default response validation.
+- `InEndpoint`: This endpoint only has input.
+- `OutEndpoint`: This endpoint only has output.
+- `InOutEndpoint`: This endpoint has both input and output.
+
+Basic Endpoint Attributes
+==============
+
+There are a few things that all endpoints must define.
+
+### Service
+
+The service defines which WebService the endpoint applies to. Declaring it is as simple as a type alias.
+
+```swift
+struct CheckStatus: EmptyEndpoint {
+    typealias Service = MyService
+
+    // ...
+}
+```
+
+### Method
+
+This is the HTTP method used for the request.
+
+```swift
+struct CheckStatus: EmptyEndpoint {
+    static let method = Method.get
+
+    // ...
+}
+```
+
+### Path
+
+This is the path to be appended to the base URL to form the final request URL.
+
+```swift
+struct CheckStatus: EmptyEndpoint {
+    let path = "status"
+
+    // ...
+}
+```
+
+This will end up generating the URL "https://example.com/api/v1/status" when using the service defined on [Declaring Web Services](Declaring-Web-Services).
+
+This is an instance property so that you can vary it for each call. For example, if you have a GetObject request that uses the object's id.
+
+```swift
+struct GetObject: OutEndpoint {
+    let objectId: Int
+
+    var path: String { return "object/\(objectId)" }
+
+    // ...
+}
+```
+
+### 
