@@ -65,4 +65,53 @@ struct GetObject: OutEndpoint {
 }
 ```
 
-### 
+Endpoints with Input (InEndpoint and InOutEndpoint)
+==============
+
+Input endpoints have two attributes to be declared.
+
+### Input
+
+This is the type to be uploaded with the request. It must be `Encodable` and **cannot be a simple type** like String, Int, etc because they're not representable alone by JSON.
+
+```swift
+struct Login: InOutEndpoint {
+    struct Input: Encodable {
+        let username: String
+        let password: String
+    }
+
+    // ...
+}
+```
+
+### Input format
+
+The input format can be set to `JSON` or  `urlQuery`. URL Query will add the values to the URL instead of posting it as JSON in the request body.
+
+```swift
+struct Login: InOutEndpoint {
+    static let inputFormat = InputFormat.JSON
+
+    // ...
+}
+```
+
+Endpoints with Output (OutEndpoint and InOutEndpoint)
+==============
+
+A request with output must only declare one attribute.
+
+### Output
+
+This is the type to be parsed from the response. It must be `Decodable` and **cannot be a simple type** like String, Int, etc because they're not representable alone by JSON.
+
+```swift
+struct Login: InOutEndpoint {
+    struct Output: Decodable {
+        let token: String
+    }
+
+    // ...
+}
+```
