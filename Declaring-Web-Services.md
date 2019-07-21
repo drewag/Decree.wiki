@@ -121,32 +121,22 @@ Notice that the base URL can still include a base path.
 SessionOverride
 =========
 
-The session override lets you specify a URLSession to use other than the shared one if you want. Most of the time, you will want to just return nil so that it uses the shared one.
+The session override lets you specify a URLSession to use. If you don't specify one or return nil, URLSession.shared will be used.
 
 Configuration
 =======
 
-There are 3 ways you can configure a request as they are being created.
+There are 3 optional ways you can configure a request as they are being created.
 
 ### URLRequest
 
-If want to modify a request before it goes, out you can implement this method:
+If want to modify a request before it goes, out you can implement this method.
 
 ```swift
 struct MyService: WebService {
     func configure(_ request: inout URLRequest) throws {
         request.addValue("SOME VALUE", forHTTPHeaderField: "KEY")
     }
-
-    // ...
-}
-```
-
-However, if you don't want to configure it at all, just give it an empty implementation,
-
-```swift
-struct MyService: WebService {
-    func configure(_ request: inout URLRequest) throws {}
 
     // ...
 }
@@ -170,7 +160,7 @@ struct MyService: WebService {
 }
 ```
 
-However, just like with the URLRequest configuration, you can also just leave their implementations blank.
+However, just like with the URLRequest configuration, these methods are optional.
 
 Validation
 =======
@@ -185,8 +175,8 @@ This is your basic response from the underlying Foundation networking. For examp
 struct MyService: WebService {
     func validate<E>(_ response: URLResponse, for endpoint: E) throws where E : Endpoint {
         let statusCode = (response as? HTTPURLResponse)?.statusCode ?? -1
-        guard statusCode >= 200 && statusCode < 300 else {
-            throw RequestError.custom("Bad status code: \(statusCode)")
+        guard statusCode != 201 else {
+            throw RequestError.custom("Shouldn't have created anything")
         }
     }
 
@@ -194,23 +184,13 @@ struct MyService: WebService {
 }
 ```
 
-However, you are also free to leave the implementation blank.
+However, you are also free to not implement this.
 
 ### BasicResponse
 
 This method is only called if you supply a custom basic response (as opposed to `NoBasicResponse`).
 
-If you did specify NoBasicResponse, you just need to provide an empty implementation to satisfy the compiler:
-
-```swift
-struct MyService: WebService {
-    func validate<E>(_ response: NoBasicResponse, for endpoint: E) throws where E : Endpoint {}
-
-    // ...
-}
-```
-
-It is called after successfully parsing the `BasicResponse` from the response. You can do whatever validation you want, for example, maybe you want to make sure the status is correct.
+It is called after successfully parsing the `BasicResponse` from the response body. You can do whatever validation you want, for example, maybe you want to make sure the status is correct.
 
 ```swift
 struct MyService: WebService {
@@ -223,4 +203,6 @@ struct MyService: WebService {
     // ...
 }
 ```
+
+Again, this method is optional.
    
