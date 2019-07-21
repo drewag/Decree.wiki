@@ -1,9 +1,9 @@
 You will most likely only have to declare one `WebService` per project unless your project communicates with multiple services.
 
-This is the entire `WebService` protocol:
-
 Summary
 =======
+
+This is the entire `WebService` protocol.
 
 ```swift
 public protocol WebService {
