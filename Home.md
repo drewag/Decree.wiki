@@ -33,5 +33,5 @@ Implementing the Protocols
 Once you declare a type that implements either the WebService protocol or one of the Endpoints, the compiler should help you out with the rest. You can also take a look the [README](https://github.com/drewag/DeclarativeHTTPRequests) to see some examples.
 
 However, for some extra information, check out the following pages:
-- [Declaring WebService](DeclaringWebService)
-- [Declaring Endpoints](DeclaringEndpoints)
+- [Declaring WebServices](Declaring-Web-Services)
+- [Declaring Endpoints](Declaring-Endpoints)
