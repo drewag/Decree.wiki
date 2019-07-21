@@ -9,6 +9,21 @@ As git submodule
 - Drag 'DeclarativeHTTPRequestsiOS.xcodeproj' into your project
 - Add `import DeclarativeHTTPRequests` to the top of any file you would like to use this library in
 
+### Linux and macOS
+
+**Using Swift Package Manager**
+
+```swift
+import PackageDescription
+
+let package = Package(
+    name: "MyPackage",
+    dependencies: [
+        .Package(url: "https://github.com/drewag/DeclarativeHTTPRequests.git", majorVersion: 0),
+    ]
+)
+```
+
 Usage
 =========
 
