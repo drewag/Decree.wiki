@@ -18,9 +18,9 @@ public protocol WebService {
 
     // MARK: Configuration
 
-    func configure(_ request: inout URLRequest) throws // Optional
-    func configure(_ encoder: inout JSONEncoder) throws // Optional
-    func configure(_ decoder: inout JSONDecoder) throws // Optional
+    func configure<E: Endpoint>(_ request: inout URLRequest, for endpoint: E) throws // Optional
+    func configure<E: Endpoint>(_ encoder: inout JSONEncoder, for endpoint: E) throws // Optional
+    func configure<E: Endpoint>(_ decoder: inout JSONDecoder, for endpoint: E) throws // Optional
 
     // MARK: Validation
 
@@ -137,7 +137,7 @@ If want to modify a request before it goes, out you can implement this method.
 
 ```swift
 struct MyService: WebService {
-    func configure(_ request: inout URLRequest) throws {
+    func configure<E: Endpoint>(_ request: inout URLRequest, for endpoint: E) throws {
         request.addValue("SOME VALUE", forHTTPHeaderField: "KEY")
     }
 
@@ -151,11 +151,11 @@ With these two methods, you can configure the encoders and decoders for the JSON
 
 ```swift
 struct MyService: WebService {
-    func configure(_ encoder: inout JSONEncoder) throws {
+    func configure<E: Endpoint>(_ encoder: inout JSONEncoder, for endpoint: E) throws {
         encoder.dateEncodingStrategy = .secondsSince1970
     }
 
-    func configure(_ decoder: inout JSONDecoder) throws {
+    func configure<E: Endpoint>(_ decoder: inout JSONDecoder, for endpoint: E) throws {
         decoder.dateDecodingStrategy = .secondsSince1970
     }
 
