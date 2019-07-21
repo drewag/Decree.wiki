@@ -11,6 +11,7 @@ public protocol WebService {
 
     static var shared: Self {get}
     var baseURL: URL {get}
+    var sessionOverride: Session? {get}
 
     // MARK: Configuration
 
