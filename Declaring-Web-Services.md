@@ -7,22 +7,25 @@ This is the entire `WebService` protocol.
 
 ```swift
 public protocol WebService {
+    associatedtype BasicResponse: Decodable
+    associatedtype ErrorResponse: AnyErrorResponse
+
     // MARK: Core
 
     static var shared: Self {get}
     var baseURL: URL {get}
-    var sessionOverride: Session? {get}
+    var sessionOverride: Session? {get} // Optional
 
     // MARK: Configuration
 
-    func configure(_ request: inout URLRequest) throws
-    func configure(_ encoder: inout JSONEncoder) throws
-    func configure(_ decoder: inout JSONDecoder) throws
+    func configure(_ request: inout URLRequest) throws // Optional
+    func configure(_ encoder: inout JSONEncoder) throws // Optional
+    func configure(_ decoder: inout JSONDecoder) throws // Optional
 
     // MARK: Validation
 
-    func validate<E: Endpoint>(_ response: URLResponse, for endpoint: E) throws
-    func validate<E: Endpoint>(_ response: BasicResponse, for endpoint: E) throws
+    func validate<E: Endpoint>(_ response: URLResponse, for endpoint: E) throws // Optional
+    func validate<E: Endpoint>(_ response: BasicResponse, for endpoint: E) throws // Optional
 }
 ```
 
