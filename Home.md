@@ -35,3 +35,4 @@ Once you declare a type that implements either the WebService protocol or one of
 However, for some extra information, check out the following pages:
 - [Declaring WebServices](Declaring-Web-Services)
 - [Declaring Endpoints](Declaring-Endpoints)
+- [Making Requests](Making-Requests)
