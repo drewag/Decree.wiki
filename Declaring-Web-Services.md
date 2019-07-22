@@ -16,11 +16,17 @@ public protocol WebService {
     var baseURL: URL {get}
     var sessionOverride: Session? {get} // Optional
 
+    // MARK: Authorization
+
+    var authorization: Authorization {get}
+
     // MARK: Configuration
 
     func configure<E: Endpoint>(_ request: inout URLRequest, for endpoint: E) throws // Optional
     func configure<E: Endpoint>(_ encoder: inout JSONEncoder, for endpoint: E) throws // Optional
     func configure<E: Endpoint>(_ decoder: inout JSONDecoder, for endpoint: E) throws // Optional
+    func configure<E: Endpoint>(_ encoder: inout XMLEncoder, for endpoint: E) throws // Optional
+    func configure<E: Endpoint>(_ decoder: inout XMLDecoder, for endpoint: E) throws // Optional
 
     // MARK: Validation
 
@@ -121,6 +127,25 @@ struct MyService: WebService {
 
 Notice that the base URL can still include a base path.
 
+Authorization
+==============
+
+This defines the authorization to include with each request based on the auth requirement of its endpoint
+
+This is expected to change as the client is authenticated and de-authenticated.
+
+You will probably want to declare it as a variable defaulting to none.
+
+```swift
+var authorization = Authorization.none
+```
+
+Then, once you have authenticated, you would set it.
+
+```swift
+MyService.shared.authorization = .basic(username: "user", password: "secret")
+```
+
 SessionOverride
 =========
 
@@ -145,9 +170,9 @@ struct MyService: WebService {
 }
 ```
 
-### JSONEncoder and JSONDecoder
+### Encoders and Decoders
 
-With these two methods, you can configure the encoders and decoders for the JSON input format. Most notably, you might want to customize the date formats:
+With these methods, you can configure the encoders and decoders for the input formats. Most notably, you might want to customize the date formats:
 
 ```swift
 struct MyService: WebService {
@@ -156,6 +181,14 @@ struct MyService: WebService {
     }
 
     func configure<E: Endpoint>(_ decoder: inout JSONDecoder, for endpoint: E) throws {
+        decoder.dateDecodingStrategy = .secondsSince1970
+    }
+
+    func configure<E: Endpoint>(_ encoder: inout XMLEncoder, for endpoint: E) throws {
+        encoder.dateEncodingStrategy = .secondsSince1970
+    }
+
+    func configure<E: Endpoint>(_ decoder: inout XMLDecoder, for endpoint: E) throws {
         decoder.dateDecodingStrategy = .secondsSince1970
     }
 
