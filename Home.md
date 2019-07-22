@@ -5,7 +5,9 @@ Installation
 
 As git submodule
 
-- Run `git submodle add https://github.com/drewag/DeclarativeHTTPRequests.git external/DeclarativeHTTPRequests`
+    git submodle add https://github.com/drewag/DeclarativeHTTPRequests.git external/DeclarativeHTTPRequests
+    git submodule update --init --recursive
+
 - Drag 'DeclarativeHTTPRequestsiOS.xcodeproj' into your project
 - Add `import DeclarativeHTTPRequests` to the top of any file you would like to use this library in
 
@@ -19,7 +21,7 @@ import PackageDescription
 let package = Package(
     name: "MyPackage",
     dependencies: [
-        .package(url: "https://github.com/drewag/DeclarativeHTTPRequests.git", from: "0.0.0"),
+        .package(url: "https://github.com/drewag/DeclarativeHTTPRequests.git", from: "1.0.0"),
     ]
 )
 ```
