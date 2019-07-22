@@ -65,6 +65,38 @@ struct GetObject: OutEndpoint {
 }
 ```
 
+### Output Format
+
+By default, output is expected to be in JSON, however we also support other formats. To declare a different output format expectation, set this property.
+
+```swift
+struct CheckStatus: EmptyEndpoint {
+    static let outputFormat = OutputFormat.XML
+
+    // ...
+}
+```
+
+**Note:** This applies to all endpoints because it is also relevant to basic and error responses.
+
+### Authorization Requirement
+
+You can declare 3 levels of authorization requirement for each endpoint:
+
+- **None**: Never include authorization even if it is set on the service
+- **Optional**: Include authorization if it is set on the service
+- **Required**: Throw an error if authorization is not set on the service
+
+The requirement defaults to Optional, but if you would like to change it, just declare this property.
+
+```swift
+struct CheckStatus: EmptyEndpoint {
+    static let authorizationRequirement = AuthorizationRequirement.required
+
+    // ...
+}
+```
+
 Endpoints with Input (InEndpoint and InOutEndpoint)
 ==============
 
