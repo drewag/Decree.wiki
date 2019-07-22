@@ -146,6 +146,11 @@ Then, once you have authenticated, you would set it.
 MyService.shared.authorization = .basic(username: "user", password: "secret")
 ```
 
+There are multiple types of authorization:
+- **Basic**: Username and password
+- **Bearer**: Base 64 token
+- **Custom**: Custom header key and value
+
 SessionOverride
 =========
 
