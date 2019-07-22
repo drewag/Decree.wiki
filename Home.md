@@ -1,15 +1,58 @@
 Installation
 ==============
 
-### iOS
+### iOS, macOS, and tvOS
 
-As git submodule
+**Cocoa Pods**
 
-    git submodle add https://github.com/drewag/DeclarativeHTTPRequests.git external/DeclarativeHTTPRequests
-    git submodule update --init --recursive
+[CocoaPods](https://cocoapods.org) is a dependency manager for Swift and Objective-C Cocoa projects. You can install it with the following command:
 
-- Drag 'DeclarativeHTTPRequestsiOS.xcodeproj' into your project
-- Add `import DeclarativeHTTPRequests` to the top of any file you would like to use this library in
+```bash
+$ gem install cocoapods
+```
+
+Navigate to the project directory and create `Podfile` with the following command:
+
+```bash
+$ pod install
+```
+
+Inside of your `Podfile`, specify the `XMLCoder` pod:
+
+```ruby
+# Uncomment the next line to define a global platform for your project
+# platform :ios, '9.0'
+
+target 'YourApp' do
+  # Comment the next line if you're not using Swift and don't want to use dynamic frameworks
+  use_frameworks!
+
+  # Pods for Test
+  pod 'Decree', '~> 1.0.0'
+end
+```
+
+Then, run the following command:
+
+```bash
+$ pod install
+```
+
+Open the the `YourApp.xcworkspace` file that was created. This should be the
+file you use everyday to create your app, instead of the `YourApp.xcodeproj`
+file.
+
+**As git submodule**
+
+    git submodule add https://github.com/drewag/Decree.git external/Decree
+    cd external/Decree
+    swift package update
+
+- Drag 'Decree.xcodeproj' into your project
+- Select your apps project and the “General” tab
+- Scroll down to Embedded Binaries and click the plus button
+- Select “Decree.framework” and repeat for “CryptoSwift.framework” and “XMLCoder.framework”
+- Add `import Decree` to the top of any file you would like to use this library in
 
 ### Linux and macOS
 
