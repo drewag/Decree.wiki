@@ -46,3 +46,5 @@ Built-In Services
 -----------
 
 - [Amazon AWS S3](Amazon-AWS-S3)
+- [Google Analytics](Google-Analytics)
+- [FreshDesk](FreshDesk)
