@@ -32,6 +32,10 @@ public protocol WebService {
 
     func validate<E: Endpoint>(_ response: URLResponse, for endpoint: E) throws // Optional
     func validate<E: Endpoint>(_ response: BasicResponse, for endpoint: E) throws // Optional
+
+    // MARK: Error Handling
+
+    func handle<E: Endpoint>(_ error: ErrorKind, response: URLResponse, from endpoint: E) -> ErrorHandling // Optional
 }
 ```
 
