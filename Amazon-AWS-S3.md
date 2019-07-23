@@ -1,4 +1,4 @@
-We include declarations for some of the most common AWS S3 requests, including the ability to generate pre-signed URLS.
+We include declarations for some of the most common [AWS S3](https://aws.amazon.com/s3/) requests, including the ability to generate pre-signed URLS.
 
 If there is an endpoint you need that isn't already defined, create an issue and I will do my best to add it, or even better, submit a pull-request.
 
@@ -71,4 +71,3 @@ Pre-sign the url for deleting an object
 ```swift
 let url = try AWS.S3.DeleteObject(name: "some-object.txt").presignURL()
 ```
-
