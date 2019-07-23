@@ -41,10 +41,3 @@ Making the Request
 -----------------
 
 Each Endpoint instance will have `makeRequest` and `makeSynchronousRequest` method, the signatures of which vary slightly depending on the type of endpoint. For more details, see [Making Requests](Making-Requests).
-
-Built-In Services
------------
-
-- [Amazon AWS S3](Amazon-AWS-S3)
-- [Google Analytics](Google-Analytics)
-- [FreshDesk](FreshDesk)
