@@ -1,1 +1,1 @@
-Google Analytics
+Communicate with the API for [Google Analytics](https://marketingplatform.google.com/about/analytics/).
