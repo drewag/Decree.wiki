@@ -27,7 +27,7 @@ target 'YourApp' do
   use_frameworks!
 
   # Pods for Test
-  pod 'Decree', '~> 1.0.0'
+  pod 'Decree', '~> 2.1.0'
 end
 ```
 
