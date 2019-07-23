@@ -250,4 +250,23 @@ struct MyService: WebService {
 ```
 
 Again, this method is optional.
-   
+
+Error Handling
+===========
+
+If an error occurs, you will have an opportunity to handle it automatically and transparently to the requester. To do that, you must implement the handle method.
+
+```swift
+func handle<E: Endpoint>(_ error: ErrorKind, response: URLResponse, from endpoint: E) -> ErrorHandling {
+    switch error {
+    case .plain:
+        return .redirect(to: URL(string: "https://example.com/redirected")!)
+    default:
+        return .none
+    }
+}
+```
+
+The method gets passed a few things to help you determine if/how to handle the error. If you don't want to handle the error, simply return `.none`.
+
+Your only other option currently is to return a redirect command with a custom URL. If you return this, the same exact request will be repeated to the new URL and the result will go through the entire pipeline again. All of this will be entirely transparent to the requesting code so that it appears as if only one request was made.
