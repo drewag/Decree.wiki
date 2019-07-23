@@ -1,0 +1,1 @@
+Communicate with the API for [FreshDesk](https://freshdesk.com).
