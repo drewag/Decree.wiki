@@ -22,7 +22,9 @@ The optional `filter` lets you only log out certain Endpoints in format `<Servic
 
 The errors thrown and returned by Decree are designed to be user friendly while also exposing detailed diagnostic information.
 
-# User Friendly
+User Friendly
+-------------
+
 - A **description** for a single, baisc, and user friendly description of what when wrong
 - A **title** for a very short description of what went wrong (appropriate for error alert titles)
 - An **alertMessage** for a message to be displayed in an aerror alert
@@ -31,7 +33,9 @@ If an error is determined to be an internal error, the user friendly properties 
 the user about contacting support: 'An internal error has occured. If it continues, please contact
 support with the description "\<description>"'.
 
-# Diagnostic
+Diagnostic
+-------------
+
 - A **code** for progamatically analyzing the error that occured
 - A **reason** a medium length description of the reason for the error
 - A **description** a more detailed description of the reason for the error
