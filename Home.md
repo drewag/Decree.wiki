@@ -7,3 +7,4 @@ Go to the relevant page.
 
 - [Installation](Installation)
 - [Usage](Usage)
+- [Debugging Helpers](Debugging-Helpers)
