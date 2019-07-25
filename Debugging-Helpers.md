@@ -36,7 +36,7 @@ support with the description "\<description>"'.
 Diagnostic
 -------------
 
-- A **code** for progamatically analyzing the error that occured
+- A **[code](https://github.com/drewag/Decree/blob/master/Sources/Decree/Basic%20Types/DecreeError.swift#L34)** for progamatically analyzing the error that occured
 - A **reason** a medium length description of the reason for the error
 - A **description** a more detailed description of the reason for the error
 - A **debugDescription** for full description of the reason for the error
