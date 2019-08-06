@@ -1,0 +1,1 @@
+You can mock request responses for easy automated testing.
