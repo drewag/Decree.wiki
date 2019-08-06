@@ -1,1 +1,1 @@
-You can mock request responses for easy automated testing.
+You can mock endpoint responses for easy automated testing.
