@@ -7,4 +7,5 @@ Go to the relevant page.
 
 - [Installation](Installation)
 - [Usage](Usage)
+- [Mocking](Mocking)
 - [Debugging Helpers](Debugging-Helpers)
