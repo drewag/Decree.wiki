@@ -115,7 +115,7 @@ Custom request handling is the more advanced form of mocking. It allows you to c
 To start handling requests, call the static `startHandlingAllRequests` handler.
 
 ```swift
-TestService.startHandlingAllRequests(handler: { request in
+MyService.startHandlingAllRequests(handler: { request in
     return (nil, nil, nil)
 })
 ```
@@ -127,3 +127,9 @@ The handler returns the following three things:
 3. An optional error
 
 These are the 3 things that are usually returned from the underlying URLSession data task.
+
+To stop handling requests, simply call `stopHandlingAllRequests`.
+
+```swift
+MyService.stopHandlingAllRequests()
+```
