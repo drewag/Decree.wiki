@@ -110,3 +110,20 @@ mock.expect(Login(), validatingInput: { input in
 Custom Request Handling
 ============
 
+Custom request handling is the more advanced form of mocking. It allows you to completely override all response from all requests made to all instances of a web service.
+
+To start handling requests, call the static `startHandlingAllRequests` handler.
+
+```swift
+TestService.startHandlingAllRequests(handler: { request in
+    return (nil, nil, nil)
+})
+```
+
+The handler returns the following three things:
+
+1. An optional response body.
+2. An optional `URLResponse` (will usually be an `HTTPURLResponse`)
+3. An optional error
+
+These are the 3 things that are usually returned from the underlying URLSession data task.
