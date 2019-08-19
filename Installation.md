@@ -70,7 +70,7 @@ import PackageDescription
 let package = Package(
     name: "MyPackage",
     dependencies: [
-        .package(url: "https://github.com/drewag/Decree.git", from: "3.0.0"),
+        .package(url: "https://github.com/drewag/Decree.git", from: "4.0.0"),
     ]
 )
 ```
