@@ -1,4 +1,16 @@
-Every endpoint type has two ways to make a request: asynchronously and synchronously, but they look different depending on the type.
+Every endpoint type has two or three ways to make a request: asynchronously, synchronously, and as a download, but they look different depending on the type.
+
+**Asynchronous**
+
+Most of the time, you will want to use the asynchronous methods. In an app environment, this allows your app to remain responsive while the request is being made.
+
+**Synchronous**
+
+These methods should only be used when you're ok with the current thread being blocked until the entirety of the request is complete. They were designed to be used from a background thread, especially in a backend environment.
+
+**Download**
+
+This is useful for large, usually raw data requests like downloading a file. It's advisable to use this if you expect a large amount of data so that all of that data doesn't have to be held in memory. Instead, the data is streamed to the file system. Because of this, download requests are only available on endpoints with output.
 
 EmptyEndpoint
 =========
@@ -41,6 +53,8 @@ CreateObject().makeRequest(with: .init(name: "Jane")) { result in
     }
 }
 ```
+
+
 
 It is very similar for the synchronous request.
 
