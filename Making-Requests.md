@@ -1,14 +1,30 @@
+Overview
+===========
+
+- [Types of Methods](#types-of-methods)
+- [EmptyEndpoint](#emptyendpoint)
+- [InEndpoint](#inendpoint)
+- [OutEndpoint](#outendpoint)
+- [InOutEndpoint](#inoutendpoint)
+- [Extra Options](#extra-options)
+
+Types of Methods
+===========
+
 Every endpoint type has two or three ways to make a request: asynchronously, synchronously, and as a download, but they look different depending on the type.
 
-**Asynchronous**
+Asynchronous
+-------
 
 Most of the time, you will want to use the asynchronous methods. In an app environment, this allows your app to remain responsive while the request is being made.
 
-**Synchronous**
+Synchronous
+-------
 
 These methods should only be used when you're ok with the current thread being blocked until the entirety of the request is complete. They were designed to be used from a background thread, especially in a backend environment.
 
-**Download**
+Download
+-------
 
 This is useful for large, usually raw data requests like downloading a file. It's advisable to use this if you expect a large amount of data so that all of that data doesn't have to be held in memory. Instead, the data is streamed to the file system. Because of this, download requests are only available on endpoints with output.
 
@@ -135,3 +151,21 @@ So the synchronous method takes the input and returns the output.
 ```swift
 let token = try Login().makeSynchronousRequest(with: .init(username: "username", password: "secret")).token
 ```
+
+Extra Options
+==============
+
+Examples of the most basic uses of each request method are above, but there are also a few other extra optional arguments available on asynchronous and download requests.
+
+Callback Queue
+--------------
+
+By default, all callbacks will be called on the main thread, but this allows you to override that behavior. You can set it to nil if it doesn't matter what thread it is called on.
+
+Progress Callback
+----------
+
+*Only available on iOS 11+, macOS10.13+, and tvOS11+*
+
+With this parameter, you can provide a callback that will be called periodically updating you on the progress of the requests. It's designed to allow reporting progress to your user.
+
