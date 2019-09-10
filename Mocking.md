@@ -45,6 +45,16 @@ mock.expect(CheckStatus(), andReturn: .success)
 
 // Return error
 mock.expect(CheckStatus(), andReturn: .failure(DecreeError(.unauthorized)))
+
+// Validate path
+mock.expectEndpoint(
+    ofType: CheckStatus.self,
+    validatingPath: { path in
+        // Custom validation of the path
+        XCTAssertEqual(path, "check-status")
+    },
+    andReturn: .success
+)
 ```
 
 **Note:** If the endpoint has a customizable `path`, this will be validated to match when the request comes in.
@@ -67,6 +77,16 @@ mock.expect(CreateObject(named: "my object"), validatingInput: { input in
     // Return what the endpoint should return
     return .failure(DecreeError(.unauthorized))
 })
+
+// Path validation
+self.mock.expectEndpoint(
+    ofType: CreateObject.self,
+    validatingPath: { path in
+        // Custom validation of the path
+        XCTAssertEqual(path, "/object/new")
+    },
+    receiving: "expected input"
+)
 ```
 
 **Note:** If the endpoint has a customizable `path`, this will be validated to match when the request comes in.
