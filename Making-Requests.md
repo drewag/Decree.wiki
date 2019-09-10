@@ -78,7 +78,22 @@ GetDefaultObject().makeRequest() { result in
 }
 ```
 
-Now, the asynchronous request returns the Output type.
+Since these endpoints have output, there is also a download method.
+
+```swift
+GetDefaultObject().makeDownloadRequest() { result in
+    switch result {
+    case .success(let url):
+        // Open or move the url. Otherwise, it will be deleted when
+        // callback returns.
+        print("Name: \(url)")
+    case .failure(let error):
+        print("Error :( \(error)")
+    }
+}
+```
+
+The asynchronous request returns the Output type.
 
 ```swift
 try GetDefaultObject().makeSynchronousRequest()
@@ -94,6 +109,21 @@ Login().makeRequest(with: .init(username: "username", password: "secret")) { res
     switch result {
     case .success(let output):
         print("Token: \(output.token)")
+    case .failure(let error):
+        print("Error :( \(error)")
+    }
+}
+```
+
+Since these endpoints have output, there is also a download method.
+
+```swift
+Login().makeDownloadRequest((with: .init(username: "username", password: "secret")) { result in
+    switch result {
+    case .success(let url):
+        // Open or move the url. Otherwise, it will be deleted when
+        // callback returns.
+        print("Name: \(url)")
     case .failure(let error):
         print("Error :( \(error)")
     }
