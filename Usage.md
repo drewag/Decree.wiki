@@ -40,4 +40,4 @@ However, for some extra information, check out the following pages:
 Making the Request
 -----------------
 
-Each Endpoint instance will have `makeRequest`, `makeSynchronousRequest`, and `makeDownloadRequest` methods, the signatures of which vary slightly depending on the type of endpoint. For more details, see [Making Requests](Making-Requests).
+Most endpoint instances will have `makeRequest`, `makeSynchronousRequest`, and `makeDownloadRequest` methods, the signatures of which vary slightly depending on the type of endpoint. For more details, see [Making Requests](Making-Requests).
