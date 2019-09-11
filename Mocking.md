@@ -138,6 +138,20 @@ mock.expect(Login(), validatingInput: { input in
     // Return what the endpoint should return
     return .failure(DecreeError(.unauthorized))
 })
+
+// Path validation
+mock.expectEndpoint(
+    ofType: Login.self,
+    validatingPath: { path in
+        // Custom validation of the path
+        XCTAssertEqual(path, "login")
+    },
+    receiving: .init(username: "user", password: "secret"),
+    andReturn: .success(.init(token: "test-token"))
+)
+
+// Download expectation
+mock.expectDownload(Login(), andReturn: .success(.init(token: "test-token")))
 ```
 
 Custom Request Handling
