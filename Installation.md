@@ -27,7 +27,7 @@ target 'YourApp' do
   use_frameworks!
 
   # Pods for Test
-  pod 'Decree', '~> 3.0.0'
+  pod 'Decree', '~> 4.2.0'
 end
 ```
 
@@ -70,7 +70,7 @@ import PackageDescription
 let package = Package(
     name: "MyPackage",
     dependencies: [
-        .package(url: "https://github.com/drewag/Decree.git", from: "4.0.0"),
+        .package(url: "https://github.com/drewag/Decree.git", from: "4.2.0"),
     ]
 )
 ```
