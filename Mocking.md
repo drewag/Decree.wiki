@@ -79,7 +79,7 @@ mock.expect(CreateObject(named: "my object"), validatingInput: { input in
 })
 
 // Path validation
-self.mock.expectEndpoint(
+mock.expectEndpoint(
     ofType: CreateObject.self,
     validatingPath: { path in
         // Custom validation of the path
@@ -102,6 +102,19 @@ mock.expect(GetObject(objectId: 2), andReturn: .success(TestObject()))
 
 // Return error
 mock.expect(GetObject(objectId: 2), andReturn: .failure(DecreeError(.unauthorized)))
+
+// Path validation
+mock.expectEndpoint(
+    ofType: GetObject.self,
+    validatingPath: { path in
+        // Custom validation of the path
+        XCTAssertEqual(path, "object/2")
+    },
+    andReturn: .success(TestObject()))
+)
+
+// Expect download request
+mock.expectDownload(GetObject(objectId: 2), andReturn: .success(TestObject()))
 ```
 
 ### InOut Endpoint Expectations
